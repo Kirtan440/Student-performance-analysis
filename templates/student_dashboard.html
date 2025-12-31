@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+    <h2>Welcome, {{ student[0] }}</h2>
+    <p>
+        Roll: {{ student[1] }} |
+        Dept: {{ student[2] }} |
+        Year: {{ student[3] }}
+    </p>
+
+    <hr>
+
+    <h4>Marks</h4>
+    <table class="table table-bordered">
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+        </tr>
+        {% for m in marks %}
+        <tr>
+            <td>{{ m[0] }}</td>
+            <td>{{ m[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h4>Attendance</h4>
+    {% if attendance %}
+        <p>
+            Attended {{ attendance[1] }} out of {{ attendance[0] }} classes
+        </p>
+    {% else %}
+        <p>No attendance data available</p>
+    {% endif %}
+
+    <a href="/logout" class="btn btn-danger mt-3">Logout</a>
+</div>
+
+<div class="card mt-4 p-3">
+    <h4>ML Performance Prediction</h4>
+
+    <p><strong>Average Marks:</strong> {{ avg_marks }}</p>
+    <p><strong>Attendance:</strong> {{ attendance_pct }}%</p>
+
+    {% if status == "Safe" %}
+        <span class="badge bg-success fs-6">
+            Safe / Likely to Pass
+        </span>
+    {% else %}
+        <span class="badge bg-danger fs-6">
+            At Risk / Needs Improvement
+        </span>
+    {% endif %}
+</div>
+
+</body>
+</html>
